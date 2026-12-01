@@ -989,6 +989,41 @@ img.hero {
 .take-me:hover .take-me__text { transform: rotate(-8deg) translateY(8px) scale(1.04); }
 .take-me:focus-visible { outline: 3px solid var(--ink-blue); outline-offset: 3px; }
 
+/* Hidden share-card preview: ?card=ebay. Not linked from the quiz. */
+body.is-card-preview { background: #ececec; }
+body.is-card-preview .stage-bg,
+body.is-card-preview .app { display: none; }
+.card-preview {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 16px 28px;
+}
+.card-preview img {
+  height: calc(100vh - 72px);
+  width: auto;
+  max-width: 100%;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+.card-preview nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  max-width: 720px;
+}
+.card-preview a {
+  color: #111;
+  font-size: 14px;
+  text-decoration: none;
+}
+.card-preview a[aria-current="true"] { color: var(--ink-blue); }
+
 .share-status {
   position: absolute;
   left: 16px;

@@ -433,6 +433,11 @@ const AFFINITY_LABELS = {
     return () => cancelAnimationFrame(raf);
   }
 
+  // The two closest matches are whoever scored second and third, not a fixed pair.
+  function closeMatches(ranked) {
+    return (ranked || []).slice(1, 3).map((entry) => entry.key).filter((key) => RESULTS[key]);
+  }
+
   function buildSlides(data, ranked, valueChoice, userName) {
     const name = displayName(userName);
     const alias = stripEmoji(data.alias);
@@ -631,11 +636,11 @@ const AFFINITY_LABELS = {
         theme: "pentagram",
         duration: 7000,
         render: () => {
-          const compat = (data.compatible || []).filter((k) => RESULTS[k]);
+          const compat = closeMatches(ranked);
           const chart = h("div", { class: "affinity-chart", anim: "draw", d: 7 });
           chart.innerHTML = affinityChartSvg(ranked, ranked[0].key, compat);
           return h("div", { class: "slide__stack slide__stack--tight" }, [
-            compat.length ? label(3, "most compatible with", 0) : null,
+            compat.length ? label(3, "also compatible with", 0) : null,
             compat.length
               ? h(
                   "div",
@@ -643,7 +648,7 @@ const AFFINITY_LABELS = {
                   compat.map((k, i) => compatCard(RESULTS[k], AFFINITY_LABELS[k] || RESULTS[k].site, 2 + i * 2))
                 )
               : null,
-            label(4, "you also lean towards", 6),
+            label(4, "how do you score across platforms?", 6),
             chart,
           ]);
         },
@@ -1239,7 +1244,7 @@ const AFFINITY_LABELS = {
       document.fonts.load('400 28px "DM Sans"'),
     ]).catch(() => {});
 
-    const compatKeys = (data.compatible || []).filter((key) => RESULTS[key]).slice(0, 2);
+    const compatKeys = closeMatches(ranked);
     const [heroImg, logoImg, threadImg, glassImg, scribbleImg, ...compatImgs] = await Promise.all([
       loadImage(data.heroImage),
       loadImage(data.logoImage),
@@ -1280,8 +1285,8 @@ const AFFINITY_LABELS = {
       paintImage(ctx, threadImg, -w / 2, -h / 2, w, h, "contain", "center");
       ctx.restore();
     };
-    paintThread([900, 0, 180, 200], 1020, -10, 0.2, 360, 480);
-    paintThread([0, 1320, 420, 600], 20, 1780, 2.4, 640, 860);
+    paintThread([400, -50, 900, 900], 1020, -10, 0.2, 860, 1000);
+    paintThread([0, 1400, 900, 600], 20, 1780, 2.4, 640, 860);
 
     const tags = (data.tags || []).slice(0, 3);
     const tagSpots = [22, 223, 444];
@@ -1312,7 +1317,7 @@ const AFFINITY_LABELS = {
     ctx.font = sans(500, 32);
     ctx.fillStyle = "#000";
     ctx.fillText("platform match:", 660, 485);
-    if (logoImg) paintImage(ctx, logoImg, 775, 545, 204, 82, "contain", "left");
+    if (logoImg) paintImage(ctx, logoImg, 720, 545, 250, 100, "contain", "left");
     else {
       ctx.font = pixel(48);
       ctx.fillText(data.site, 775, 545);
@@ -1323,7 +1328,7 @@ const AFFINITY_LABELS = {
       ctx.shadowColor = "rgba(0,0,0,0.25)";
       ctx.shadowBlur = 2;
       ctx.shadowOffsetY = 2;
-      paintImage(ctx, heroImg, -11, 456, 655, 500, "contain", "bottom");
+      paintImage(ctx, heroImg, 0, 350, 650, 600, "contain", "bottom");
       ctx.restore();
     }
 
@@ -1334,18 +1339,21 @@ const AFFINITY_LABELS = {
     if (strength) {
       ctx.font = sans(400, 28);
       ctx.fillStyle = blue;
-      ctx.fillText("(2)", 663, 654);
-      drawText(ctx, strength, 717, 654, 331, sans(500, 24), "#111", 30, 2);
+      ctx.fillText("(2)", 663, 682);
+      drawText(ctx, strength, 717, 682, 331, sans(500, 24), "#111", 30, 2);
     }
     if (lead) {
       ctx.font = sans(400, 28);
       ctx.fillStyle = blue;
-      ctx.fillText("(3)", 661, 747);
-      drawText(ctx, lead, 717, 744, 331, sans(500, 24), "#111", 30, 2);
+      ctx.fillText("(3)", 661, 775);
+      drawText(ctx, lead, 717, 772, 331, sans(500, 24), "#111", 30, 2);
     }
 
-    ctx.font = pixel(32);
+    ctx.font = sans(400, 28);
     ctx.fillStyle = blue;
+    ctx.fillText("(4)", 63, 1011);
+    ctx.fillText("(5)", 478, 1011);
+    ctx.font = pixel(32);
     ctx.fillText("you look for", 111, 1011);
     ctx.fillText("why it fits", 526, 1011);
     const lookFor = String(data.aesthetic || "").replace(/[.]+$/, "");
@@ -1365,25 +1373,29 @@ const AFFINITY_LABELS = {
       ctx.font = pixel(headingSize);
     }
     ctx.fillText(heading, 306, 1381);
+    ctx.font = sans(400, 28);
+    ctx.fillStyle = blue;
+    ctx.fillText("(6)", 250, 1381 + (headingSize - 28) / 2);
     if (glassImg) {
       ctx.save();
-      ctx.translate(960, 1410);
-      ctx.rotate(-0.28);
-      paintImage(ctx, glassImg, -100, -130, 230, 290, "contain", "center");
+      ctx.translate(960, 1310);
+      ctx.rotate(0.18);
+      paintImage(ctx, glassImg, -290, -200, 500, 500, "contain", "center");
       ctx.restore();
     }
 
-    const chartSize = 360;
-    const chartX = 420;
-    const chartY = 1520;
+    const chartSize = 400;
+    const chartX = (SHARE_W - chartSize) / 2;
+    const chartY = 1450;
     const topKey = ranked && ranked[0] ? ranked[0].key : null;
-    drawAffinityChart(ctx, ranked, topKey, data.compatible || [], chartX, chartY, chartSize);
+    drawAffinityChart(ctx, ranked, topKey, compatKeys, chartX, chartY, chartSize);
 
     compatKeys.forEach((key, i) => {
-      const boxW = 220;
-      const boxH = 160;
-      const x = i === 0 ? 48 : 840;
-      const y = 1600;
+      const boxW = 200;
+      const boxH = 200;
+      const gap = 40;
+      const x = i === 0 ? chartX - gap - boxW : chartX + chartSize + gap;
+      const y = chartY + (chartSize - boxH) / 2;
       const img = compatImgs[i];
       if (img) paintImage(ctx, img, x, y, boxW, boxH, "contain", "center");
       const site = RESULTS[key].site;
@@ -1397,10 +1409,12 @@ const AFFINITY_LABELS = {
       } while (ctx.measureText(site).width > boxW + 20 && siteSize > 16);
       ctx.fillText(site, x + boxW / 2, y + boxH + 6);
     });
-    ctx.font = sans(400, 28);
+
+    ctx.font = sans(500, 18);
     ctx.fillStyle = blue;
-    ctx.textAlign = "left";
-    ctx.fillText("(4)", 270, 1768);
+    ctx.textAlign = "right";
+    ctx.textBaseline = "bottom";
+    ctx.fillText("Take quiz @lillian-zhao.github.io/thrift-personality-quiz !", SHARE_W - 28, SHARE_H - 22);
 
     return canvas;
   }
@@ -1462,24 +1476,55 @@ const AFFINITY_LABELS = {
     show("start");
   });
 
-  // Dev preview: ?preview=vestiaire jumps straight to that result's story, using
-  // answers that pick the option worth the most points for that type.
-  // Add &slide=N to open paused on slide N (0-based) for design review.
-  const params = new URLSearchParams(window.location.search);
-  const previewKey = params.get("preview");
-  if (previewKey && RESULTS[previewKey]) {
+  // Answers that max out one type, the same set the story preview uses.
+  function rankedFor(key) {
     const answers = QUESTIONS.map((q) => {
       if (!q.options.length) return { points: {} };
       return q.options.reduce((best, opt) =>
-        (opt.points[previewKey] || 0) > (best.points[previewKey] || 0) ? opt : best
+        (opt.points[key] || 0) > (best.points[key] || 0) ? opt : best
       );
     });
     const ranked = scoreQuiz(answers);
-    // Make sure the previewed type wins even if another type ties on ratio.
-    const i = ranked.findIndex((r) => r.key === previewKey);
+    const i = ranked.findIndex((r) => r.key === key);
     if (i > 0) ranked.unshift(ranked.splice(i, 1)[0]);
     const valueIndex = QUESTIONS.findIndex((q) => q.id === "value");
-    showResults(ranked, answers[valueIndex], params.get("name"));
+    return { ranked, valueChoice: answers[valueIndex] };
+  }
+
+  // Dev preview: ?preview=vestiaire jumps straight to that result's story, using
+  // answers that pick the option worth the most points for that type.
+  // Add &slide=N to open paused on slide N (0-based) for design review.
+  // ?card=ebay shows only the download image. It is not linked from the quiz.
+  const params = new URLSearchParams(window.location.search);
+  const cardKey = params.get("card");
+  if (cardKey && RESULTS[cardKey]) {
+    document.body.classList.add("is-card-preview");
+    document.getElementById("app").style.display = "none";
+    document.getElementById("stage-bg").style.display = "none";
+    const { ranked, valueChoice } = rankedFor(cardKey);
+    const frame = document.createElement("div");
+    frame.className = "card-preview";
+    const img = document.createElement("img");
+    img.alt = `${RESULTS[cardKey].alias} share image`;
+    const nav = document.createElement("nav");
+    AFFINITY_ORDER.forEach((key) => {
+      const link = document.createElement("a");
+      link.href = `?card=${key}&name=${encodeURIComponent(params.get("name") || "Lillian")}`;
+      link.textContent = AFFINITY_LABELS[key] || key;
+      if (key === cardKey) link.setAttribute("aria-current", "true");
+      nav.append(link);
+    });
+    frame.append(img, nav);
+    document.body.append(frame);
+    renderShareCard(RESULTS[cardKey], params.get("name") || "Lillian", valueChoice, ranked).then((canvas) => {
+      img.src = canvas.toDataURL("image/png");
+    });
+  }
+
+  const previewKey = params.get("preview");
+  if (!cardKey && previewKey && RESULTS[previewKey]) {
+    const { ranked, valueChoice } = rankedFor(previewKey);
+    showResults(ranked, valueChoice, params.get("name"));
     const slide = parseInt(params.get("slide"), 10);
     if (slide >= 0) {
       story.go(slide);
