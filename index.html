@@ -24,8 +24,8 @@
         <p class="landing-kicker">the thrift personality quiz</p>
         <h1 class="landing-title">What's your thrift type<span class="gold-underscore">_</span></h1>
         <p class="landing-sub">
-          Answer 15 quick questions and we'll match you to a secondhand shopper
-          personality — plus the platform that fits the way <em>you</em> shop.
+          Tell us your name, answer 16 quick questions, and we'll match you to a
+          secondhand shopper personality — plus the platform that fits the way <em>you</em> shop.
         </p>
         <button class="btn btn--ticket" id="btn-start" type="button">
           <img class="btn--ticket__img" src="assets/take-me-ticket.png" alt="" />
@@ -43,7 +43,7 @@
             <div class="progress__bar" id="progress-bar"></div>
           </div>
           <div class="quiz-meta">
-            <span id="q-counter">Question 1 of 15</span>
+            <span id="q-counter">Question 1 of 17</span>
             <button class="btn btn--ghost" id="btn-restart-top" type="button">Restart</button>
           </div>
         </header>
@@ -59,6 +59,11 @@
       </div>
     </section>
 
+    <!-- ============ LOADING (after the quiz, before the story) ============ -->
+    <section class="screen screen--loading" id="screen-loading" aria-label="Loading your results">
+      <div class="loading-panel" id="loading-panel"></div>
+    </section>
+
     <!-- ============ RESULT STORY (Wrapped-style) ============ -->
     <section class="screen screen--story" id="screen-story" aria-roledescription="story" aria-label="Your thrift type results">
       <div class="story" id="story">
@@ -71,6 +76,7 @@
         <header class="story__top">
           <div class="story__progress" id="story-progress"></div>
           <div class="story__bar">
+            <button class="story__back" id="story-back" type="button" hidden>← Back</button>
             <span class="story__brand">thrift type<span class="gold-underscore">_</span></span>
             <div class="story__controls">
               <button class="story__icon" id="story-pause" type="button" aria-label="Pause story">❚❚</button>

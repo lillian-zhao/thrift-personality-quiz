@@ -22,8 +22,10 @@ const RESULTS = {
     aesthetic: "clean basics, thoughtful layers, quiet everyday pieces you actually rewear.",
     vibe: "low-drama and sure of yourself. you buy what fits your life, not the feed.",
     quizSignal: "skips hype, trusts their own style, prefers fewer better things.",
-    heroImage: null,
-    logoImage: null,
+    heroImage: "assets/vinted_blueberry_bomber.png",
+    iconImage: "assets/vinted_blueberry_bomber.png",
+    logoImage: "assets/logos/vinted.png",
+    squareLogo: null,
     blurb:
       "Quietly sure of yourself. You skip the hype, stick to what feels like you, and keep your closet (and life) unfussy.",
     overview:
@@ -59,8 +61,10 @@ const RESULTS = {
     aesthetic: "archival streetwear, rare sneakers, design-forward one-offs.",
     vibe: "taste over trends. you want the piece with a story, and you know which designers represent you best.",
     quizSignal: "hunts unique finds, waits for the one-of-one, digs past the obvious.",
-    heroImage: null,
-    logoImage: null,
+    heroImage: "assets/grailed_blackberry_sneakers.png",
+    iconImage: "assets/grailed_blackberry_sneakers.png",
+    logoImage: "assets/logos/grailed.png",
+    squareLogo: null,
     blurb:
       "Design comes first. You chase the rare, the archival, the piece with a story. If you know, you know.",
     overview:
@@ -96,8 +100,10 @@ const RESULTS = {
     aesthetic: "authenticated luxury, statement accessories, investment wardrobe staples.",
     vibe: "put-together on purpose. quality and status matter — with proof.",
     quizSignal: "cares about brand reputation, wants polish, invests in lasting pieces.",
-    heroImage: null,
-    logoImage: null,
+    heroImage: "assets/vestiaire_permisson_ring.png",
+    iconImage: "assets/vestiaire_permisson_ring.png",
+    logoImage: "assets/logos/vestiaire.jpg",
+    squareLogo: "assets/logos/vestiaire%20square%20logo.jpg",
     blurb:
       "Polished and intentional. Status and quality matter — you want proof, and you invest in pieces that hold their own.",
     overview:
@@ -122,7 +128,7 @@ const RESULTS = {
       "Buying pre-owned luxury keeps high-value pieces circulating and out of waste streams — and they often hold resale value. Vestiaire Collective authenticates the real deal for you.",
   },
   realreal: {
-    alias: "The Quince Watch",
+    alias: "The Lychee Watch",
     site: "The RealReal",
     coreValue: "craftsmanship",
     url: "https://www.therealreal.com/",
@@ -133,8 +139,10 @@ const RESULTS = {
     aesthetic: "crafted luxury, classic silhouettes, brands you trust for longevity.",
     vibe: "long-game energy. fewer impeccable things beat a closet of maybes.",
     quizSignal: "trusts craftsmanship, researches before buying, avoids impulse.",
-    heroImage: null,
-    logoImage: null,
+    heroImage: "assets/therealreal_lychee_watch.png",
+    iconImage: "assets/therealreal_lychee_watch.png",
+    logoImage: "assets/logos/therealreal.webp",
+    squareLogo: null,
     blurb:
       "You trust craftsmanship. A few impeccable pieces beat a closet of maybes every time.",
     overview:
@@ -170,8 +178,10 @@ const RESULTS = {
     aesthetic: "easy everyday wear, soft knits, haul-friendly closet fillers.",
     vibe: "soft life, smart spends. style without the stress of overpaying.",
     quizSignal: "loves a deal, shops in bulk, returns what doesn't work.",
-    heroImage: null,
-    logoImage: null,
+    heroImage: "assets/thredup_honeydew_crewneck.png",
+    iconImage: "assets/thredup_honeydew_crewneck.png",
+    logoImage: "assets/logos/thredup.png",
+    squareLogo: null,
     blurb:
       "Soft life, smart spends. You love a haul, a deal, and the freedom to send back what isn't right.",
     overview:
@@ -207,8 +217,10 @@ const RESULTS = {
     aesthetic: "y2k, vintage mixes, mood-board looks, trend-led personal style.",
     vibe: "your feed is your fitting room. you dress for the era you're in.",
     quizSignal: "follows aesthetics, builds a mood first, shops for self-expression.",
-    heroImage: null,
-    logoImage: null,
+    heroImage: "assets/depop_cherry_pumps.png",
+    iconImage: "assets/depop_cherry_pumps.png",
+    logoImage: "assets/logos/depop.png",
+    squareLogo: "assets/logos/depopsquare%20logo.png",
     blurb:
       "Your feed is your fitting room. You build a mood first, then chase the pieces that match your aesthetic.",
     overview:
@@ -244,8 +256,10 @@ const RESULTS = {
     aesthetic: "vintage, collectibles, watches, leather bags, rare one-offs.",
     vibe: "uniquely you. you know what you want and you're ready to hunt for a steal.",
     quizSignal: "hunts for a specific rare thing, loves a competition, not afraid of a chase to find it.",
-    heroImage: "assets/mango-digicam.png",
-    logoImage: "assets/ebay-logo.png",
+    heroImage: "assets/ebay_mango_digicam.png",
+    iconImage: "assets/ebay_mango_digicam.png",
+    logoImage: "assets/logos/ebay.png",
+    squareLogo: null,
     blurb:
       "Patient hunter. You wait for the right piece at the right price — the chase is half the fun.",
     overview:
@@ -281,8 +295,10 @@ const RESULTS = {
     aesthetic: "exact pieces, known silhouettes, quality over quantity every time.",
     vibe: "no wandering. you search with purpose and buy when it's right.",
     quizSignal: "knows the exact item, compares carefully, skips endless browsing.",
-    heroImage: null,
-    logoImage: null,
+    heroImage: "assets/beni_yuzu_mirror.png",
+    iconImage: "assets/beni_yuzu_mirror.png",
+    logoImage: "assets/logos/beni.jpg",
+    squareLogo: null,
     blurb:
       "You know exactly what you want. No wandering — just the exact piece, at the best quality you can find.",
     overview:
@@ -307,7 +323,7 @@ const RESULTS = {
       "Buying the exact thing you'll actually wear beats impulse buys that get worn once. Beni scans secondhand listings across the web to find your precise piece, pre-loved.",
   },
   fbmarketplace: {
-    alias: "The Plum Thermos",
+    alias: "The Plum Lamp",
     site: "Facebook Marketplace",
     coreValue: "convenience",
     url: "https://www.facebook.com/marketplace/",
@@ -318,8 +334,10 @@ const RESULTS = {
     aesthetic: "practical finds, try-on-today pieces, neighborhood thrift staples.",
     vibe: "hands-on and unfussy. if you can take it home today, done.",
     quizSignal: "prefers local pickup, tries before buying, decides in the moment.",
-    heroImage: null,
-    logoImage: null,
+    heroImage: "assets/fbmarketplace_lamp.png",
+    iconImage: "assets/fbmarketplace_lamp.png",
+    logoImage: "assets/logos/facebookmarketplace.png",
+    squareLogo: "assets/logos/fbsquarelogo.png",
     blurb:
       "Hands-on and practical. If you can try it on, haggle a little, and take it home today — done.",
     overview:
@@ -355,8 +373,10 @@ const RESULTS = {
     aesthetic: "styled closets, polished apparel, accessories discovered through people.",
     vibe: "style is social. you shop through recommendations and shared taste.",
     quizSignal: "follows people's taste, loves community picks, builds looks with others.",
-    heroImage: null,
-    logoImage: null,
+    heroImage: "assets/poshmark_plum_purse.png",
+    iconImage: "assets/poshmark_plum_purse.png",
+    logoImage: "assets/logos/poshmark.png",
+    squareLogo: null,
     blurb:
       "Style is social for you. You build your look through people whose taste you love — recommendations, shares, community.",
     overview:
@@ -387,6 +407,13 @@ const RESULTS = {
    ---------------------------------------------------------------- */
 
 const QUESTIONS = [
+  {
+    id: "name",
+    pinFirst: true,
+    kind: "name",
+    title: "Before we start — what should we call you?",
+    options: [],
+  },
   {
     id: "brand",
     theme: "sustainability",
@@ -735,6 +762,46 @@ const QUESTIONS = [
       },
     ],
   },
+  {
+    id: "value",
+    pinLast: true,
+    theme: "sustainability",
+    title: "What do you think is most valuable about thrifting?",
+    options: [
+      {
+        text: "Giving clothes a longer life — less waste, more wear. Better environmental impact.",
+        valueLabel: "a longer life",
+        fact: "Wearing a piece just nine months longer can cut its carbon, water, and waste footprint by about 20–30%.",
+        resultBullet: "you think the most valuable part of thrifting is giving clothes a longer life.",
+        fitBullet: "you want clothes to live longer, and {site} is built for keeping pieces in rotation",
+        points: { vinted: 2, thredup: 1 },
+      },
+      {
+        text: "The bargain. Finding something great for much less.",
+        valueLabel: "the bargain",
+        fact: "A secondhand find often costs a fraction of new, and every bargain is one less garment that has to be made.",
+        resultBullet: "you think the most valuable part of thrifting is the thrill of a real bargain.",
+        fitBullet: "the bargain is the fun part for you, and {site} is where that hunt pays off",
+        points: { ebay: 2, fbmarketplace: 2 },
+      },
+      {
+        text: "One-of-a-kind pieces with a story.",
+        valueLabel: "one of a kind",
+        fact: "Thrifting is where one-of-a-kind pieces live: vintage, rare, and already full of a story.",
+        resultBullet: "you think the most valuable part of thrifting is finding a piece nobody else has.",
+        fitBullet: "you want pieces nobody else has, and {site} is full of one-of-a-kind finds",
+        points: { depop: 2, grailed: 2, poshmark: 1 },
+      },
+      {
+        text: "Quality that lasts, without paying the new price.",
+        valueLabel: "quality that lasts",
+        fact: "A well-made secondhand piece has already proved it lasts, and buying it keeps that craftsmanship in use.",
+        resultBullet: "you think the most valuable part of thrifting is quality that has already proved it lasts.",
+        fitBullet: "you care about quality that lasts, and {site} is where those pieces stay in circulation",
+        points: { vestiaire: 2, realreal: 2, beni: 2 },
+      },
+    ],
+  },
 ];
 
 
@@ -778,7 +845,7 @@ function scoreQuiz(answers) {
   Object.keys(RESULTS).forEach((k) => (raw[k] = 0));
 
   answers.forEach((opt) => {
-    if (!opt) return;
+    if (!opt || !opt.points) return;
 
     Object.entries(opt.points).forEach(([k, v]) => {
       raw[k] += v;
