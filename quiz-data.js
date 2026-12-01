@@ -25,7 +25,7 @@ const RESULTS = {
     heroImage: "assets/vinted_blueberry_bomber.png",
     iconImage: "assets/vinted_blueberry_bomber.png",
     logoImage: "assets/logos/vinted.png",
-    squareLogo: null,
+    squareLogo: "assets/logos/vintedquarelogo.png",
     blurb:
       "Quietly sure of yourself. You skip the hype, stick to what feels like you, and keep your closet (and life) unfussy.",
     overview:
@@ -64,7 +64,7 @@ const RESULTS = {
     heroImage: "assets/grailed_blackberry_sneakers.png",
     iconImage: "assets/grailed_blackberry_sneakers.png",
     logoImage: "assets/logos/grailed.png",
-    squareLogo: null,
+    squareLogo: "assets/logos/grailedSquarelogo.png",
     blurb:
       "Design comes first. You chase the rare, the archival, the piece with a story. If you know, you know.",
     overview:
@@ -142,7 +142,7 @@ const RESULTS = {
     heroImage: "assets/therealreal_lychee_watch.png",
     iconImage: "assets/therealreal_lychee_watch.png",
     logoImage: "assets/logos/therealreal.webp",
-    squareLogo: null,
+    squareLogo: "assets/logos/therealrealsquarelogo.png",
     blurb:
       "You trust craftsmanship. A few impeccable pieces beat a closet of maybes every time.",
     overview:
@@ -181,7 +181,7 @@ const RESULTS = {
     heroImage: "assets/thredup_honeydew_crewneck.png",
     iconImage: "assets/thredup_honeydew_crewneck.png",
     logoImage: "assets/logos/thredup.png",
-    squareLogo: null,
+    squareLogo: "assets/logos/thredupsquarelogo.png",
     blurb:
       "Soft life, smart spends. You love a haul, a deal, and the freedom to send back what isn't right.",
     overview:
@@ -287,7 +287,7 @@ const RESULTS = {
     alias: "The Yuzu Mirror",
     site: "Beni",
     coreValue: "precision",
-    url: "https://www.beni.com/",
+    url: "https://shopbeni.com/",
     archetype: "Trendsetter",
     emoji: "🪞",
     color: "#c9a227",
@@ -298,7 +298,7 @@ const RESULTS = {
     heroImage: "assets/beni_yuzu_mirror.png",
     iconImage: "assets/beni_yuzu_mirror.png",
     logoImage: "assets/logos/beni.jpg",
-    squareLogo: null,
+    squareLogo: "assets/logos/benisquarelogo.jpg",
     blurb:
       "You know exactly what you want. No wandering — just the exact piece, at the best quality you can find.",
     overview:
@@ -376,7 +376,7 @@ const RESULTS = {
     heroImage: "assets/poshmark_plum_purse.png",
     iconImage: "assets/poshmark_plum_purse.png",
     logoImage: "assets/logos/poshmark.png",
-    squareLogo: null,
+    squareLogo: "assets/logos/poshmarksquarelogo.png",
     blurb:
       "Style is social for you. You build your look through people whose taste you love — recommendations, shares, community.",
     overview:
