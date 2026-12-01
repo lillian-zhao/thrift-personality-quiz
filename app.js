@@ -1328,7 +1328,7 @@ const AFFINITY_LABELS = {
       ctx.shadowColor = "rgba(0,0,0,0.25)";
       ctx.shadowBlur = 2;
       ctx.shadowOffsetY = 2;
-      paintImage(ctx, heroImg, 0, 350, 650, 600, "contain", "bottom");
+      paintImage(ctx, heroImg, 75, 425,550, 550, "contain", "bottom");
       ctx.restore();
     }
 
